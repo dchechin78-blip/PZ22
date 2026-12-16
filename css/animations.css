@@ -1,0 +1,372 @@
+/* ============ CARD CLICK ANIMATIONS ============ */
+.anim-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 20, 16, .96);
+  overflow: hidden;
+}
+.anim-overlay--active { display: flex; }
+
+/* ===== CYBERPUNK: glitch ===== */
+.anim-glitch {
+  position: absolute; inset: 0;
+  background: var(--red);
+  opacity: 0;
+  animation: glitch-flash .6s steps(3) forwards;
+}
+.anim-glitch::before,
+.anim-glitch::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--amber-2);
+  mix-blend-mode: screen;
+}
+.anim-glitch::before { animation: glitch-shift1 .3s steps(2) infinite; }
+.anim-glitch::after { animation: glitch-shift2 .3s steps(2) infinite; background: var(--red-2); }
+@keyframes glitch-flash {
+  0%   { opacity: 0; }
+  20%  { opacity: .9; }
+  40%  { opacity: .3; }
+  60%  { opacity: .8; }
+  100% { opacity: 0; }
+}
+@keyframes glitch-shift1 {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(-8px, 4px); }
+}
+@keyframes glitch-shift2 {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(8px, -4px); }
+}
+
+/* ===== ELDEN RING ===== */
+.anim-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 20px; height: 20px;
+  border: 4px solid var(--amber-2);
+  transform: translate(-50%, -50%);
+  animation: ring-expand .7s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+.anim-ring::before,
+.anim-ring::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100%; height: 100%;
+  border: 3px solid var(--amber);
+  transform: translate(-50%, -50%);
+  animation: ring-expand .9s cubic-bezier(.2, .7, .3, 1) forwards;
+  animation-delay: .1s;
+}
+.anim-ring::after { animation-delay: .2s; border-width: 2px; }
+@keyframes ring-expand {
+  0%   { width: 20px; height: 20px; opacity: 1; }
+  100% { width: 200vmax; height: 200vmax; opacity: 0; }
+}
+
+/* ===== GTA / FORZA: speed lines ===== */
+.anim-speed {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.anim-speed::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='42' height='100' preserveAspectRatio='none'><rect x='40' width='2' height='100' fill='%23e8f0e8' fill-opacity='0.18'/></svg>");
+  background-size: 42px 100%;
+  background-repeat: repeat;
+  animation: speed-scroll .4s linear infinite;
+}
+.anim-speed::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0; right: 0; height: 3px;
+  background: var(--amber-2);
+  animation: speed-beam .6s ease forwards;
+}
+@keyframes speed-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-84px); }
+}
+@keyframes speed-beam {
+  0%   { transform: scaleX(0); opacity: 0; }
+  50%  { opacity: 1; }
+  100% { transform: scaleX(1.5); opacity: 0; }
+}
+
+/* ===== HOGWARTS: sparkles ===== */
+.anim-sparkle { position: absolute; inset: 0; }
+.anim-sparkle::before,
+.anim-sparkle::after {
+  content: '';
+  position: absolute;
+  width: 5px; height: 5px;
+  background: var(--amber-2);
+  box-shadow:
+    100px 100px 0 0 var(--amber-2), 200px 50px 0 0 #f2faf5,
+    300px 150px 0 0 var(--amber-2), 400px 80px 0 0 #f2faf5,
+    500px 200px 0 0 var(--amber-2), 150px 250px 0 0 #f2faf5,
+    350px 300px 0 0 var(--amber-2), 450px 320px 0 0 #f2faf5,
+    250px 400px 0 0 var(--amber-2), 550px 150px 0 0 #f2faf5,
+    650px 250px 0 0 var(--amber-2), 750px 100px 0 0 #f2faf5,
+    100px 400px 0 0 var(--amber-2), 550px 400px 0 0 #f2faf5;
+  animation: sparkle-fade 1s ease forwards;
+}
+.anim-sparkle::after {
+  animation-delay: .2s;
+  box-shadow:
+    80px 80px 0 0 #f2faf5, 250px 120px 0 0 var(--amber-2),
+    400px 60px 0 0 #f2faf5, 500px 180px 0 0 var(--amber-2),
+    620px 280px 0 0 #f2faf5, 300px 350px 0 0 var(--amber-2),
+    180px 220px 0 0 #f2faf5, 700px 180px 0 0 var(--amber-2);
+}
+@keyframes sparkle-fade {
+  0%   { opacity: 0; transform: scale(0); }
+  50%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+/* ===== FIFA: ball ===== */
+.anim-ball {
+  position: absolute;
+  width: 60px; height: 60px;
+  top: 50%; left: -80px;
+  animation: ball-fly .7s cubic-bezier(.4, .1, .5, 1) forwards;
+  font-size: 56px;
+}
+.anim-ball::before {
+  content: '⚽';
+  font-size: 56px;
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+@keyframes ball-fly {
+  0%   { left: -80px; top: 50%; transform: rotate(0); }
+  50%  { left: 50%; top: 30%; transform: rotate(360deg) translate(-50%, -50%); }
+  100% { left: 110%; top: 50%; transform: rotate(720deg); }
+}
+
+/* ===== RDR2: dust ===== */
+.anim-dust { position: absolute; inset: 0; }
+.anim-dust::before,
+.anim-dust::after {
+  content: '';
+  position: absolute;
+  width: 40px; height: 40px;
+  background: var(--cream-dim-2);
+  top: 60%; left: 50%;
+  animation: dust-burst .7s ease forwards;
+}
+.anim-dust::after { animation-delay: .15s; background: var(--cream-dim-3); }
+@keyframes dust-burst {
+  0%   { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(12); opacity: 0; }
+}
+
+/* ===== WITCHER ===== */
+.anim-wolf {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 40px; height: 40px;
+  border: 4px solid var(--red-2);
+  transform: translate(-50%, -50%);
+  animation: wolf-wave 1s ease forwards;
+}
+.anim-wolf::before,
+.anim-wolf::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100%; height: 100%;
+  border: 3px solid var(--red-2);
+  transform: translate(-50%, -50%);
+  animation: wolf-wave 1s ease forwards;
+  animation-delay: .15s;
+}
+.anim-wolf::after { animation-delay: .3s; border-width: 2px; }
+@keyframes wolf-wave {
+  0%   { width: 40px; height: 40px; opacity: 1; }
+  100% { width: 200vmax; height: 200vmax; opacity: 0; }
+}
+
+/* ===== GOD OF WAR: axe ===== */
+.anim-axe {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100px; height: 100px;
+  margin: -50px 0 0 -50px;
+  animation: axe-spin .7s cubic-bezier(.2, .7, .3, 1) forwards;
+  font-size: 100px;
+  line-height: 1;
+  text-align: center;
+}
+.anim-axe::before { content: '🪓'; display: block; }
+@keyframes axe-spin {
+  0%   { transform: rotate(0) scale(0); opacity: 0; }
+  30%  { transform: rotate(180deg) scale(1); opacity: 1; }
+  60%  { transform: rotate(540deg) scale(1.5); opacity: 1; }
+  100% { transform: rotate(1080deg) scale(3); opacity: 0; }
+}
+
+/* ===== MINECRAFT: blocks ===== */
+.anim-blocks { position: absolute; inset: 0; overflow: hidden; }
+.anim-blocks::before,
+.anim-blocks::after {
+  content: '';
+  position: absolute;
+  width: 60px; height: 60px;
+  background: var(--green-dark);
+  box-shadow: inset 0 0 0 3px var(--green), inset 8px 8px 0 rgba(0, 0, 0, .3);
+  animation: block-fall .7s cubic-bezier(.4, .1, .5, 1) forwards;
+  left: 20%; top: -80px;
+}
+.anim-blocks::after {
+  background: var(--amber-2);
+  box-shadow: inset 0 0 0 3px var(--ice), inset 8px 8px 0 rgba(0, 0, 0, .3);
+  left: 70%;
+  animation-delay: .15s;
+  width: 80px; height: 80px;
+}
+@keyframes block-fall {
+  0%   { top: -80px; transform: rotate(0); }
+  100% { top: 110vh; transform: rotate(360deg); }
+}
+
+/* ===== RE4: blood ===== */
+.anim-blood {
+  position: absolute; inset: 0;
+  background: var(--red);
+  opacity: 0;
+  animation: blood-pulse .8s ease forwards;
+}
+@keyframes blood-pulse {
+  0%   { opacity: 0; transform: scale(.5); }
+  50%  { opacity: .55; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+/* ===== COD: crosshair ===== */
+.anim-crosshair {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100px; height: 100px;
+  transform: translate(-50%, -50%);
+  animation: crosshair-zoom .7s ease forwards;
+}
+.anim-crosshair::before,
+.anim-crosshair::after {
+  content: '';
+  position: absolute;
+  background: var(--red-2);
+}
+.anim-crosshair::before { top: 50%; left: 0; right: 0; height: 4px; transform: translateY(-50%); }
+.anim-crosshair::after  { left: 50%; top: 0; bottom: 0; width: 4px; transform: translateX(-50%); }
+@keyframes crosshair-zoom {
+  0%   { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+  30%  { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  70%  { transform: translate(-50%, -50%) scale(.5); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+}
+
+/* ===== HOLLOW KNIGHT ===== */
+.anim-wave {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 40px; height: 40px;
+  border: 4px solid var(--green-2);
+  transform: translate(-50%, -50%);
+  animation: wave-expand .8s ease forwards;
+}
+@keyframes wave-expand {
+  0%   { width: 40px; height: 40px; opacity: 1; }
+  100% { width: 200vmax; height: 200vmax; opacity: 0; }
+}
+
+/* ===== STARFIELD: warp ===== */
+.anim-warp {
+  position: absolute; inset: 0;
+  background: var(--ink);
+  animation: warp-zoom .7s ease forwards;
+}
+.anim-warp::before,
+.anim-warp::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 3px; height: 3px;
+  background: #f2faf5;
+  box-shadow:
+    100px 80px 0 0 #f2faf5, 200px 150px 0 0 #f2faf5,
+    300px 200px 0 0 var(--amber-2), 400px 100px 0 0 #f2faf5,
+    500px 250px 0 0 var(--amber-2), 600px 150px 0 0 #f2faf5,
+    700px 200px 0 0 var(--amber-2), 150px 300px 0 0 #f2faf5,
+    250px 350px 0 0 var(--amber-2), 450px 400px 0 0 #f2faf5;
+  animation: warp-dots .7s ease forwards;
+}
+.anim-warp::after {
+  animation-delay: .1s;
+  box-shadow:
+    50px 50px 0 0 var(--amber-2), 250px 100px 0 0 #f2faf5,
+    350px 250px 0 0 var(--amber-2), 550px 300px 0 0 #f2faf5,
+    650px 350px 0 0 var(--amber-2), 150px 150px 0 0 #f2faf5;
+}
+@keyframes warp-zoom {
+  0%   { transform: scale(.5); opacity: 0; }
+  50%  { transform: scale(2); opacity: 1; }
+  100% { transform: scale(6); opacity: 0; }
+}
+@keyframes warp-dots {
+  0%   { transform: translate(-50%, -50%) scale(.5); opacity: 0; }
+  50%  { opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(8); opacity: 0; }
+}
+
+/* ===== CIV: shine ===== */
+.anim-shine {
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: var(--amber-2);
+  opacity: .45;
+  animation: shine-sweep .7s ease forwards;
+}
+@keyframes shine-sweep {
+  0%   { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* ===== AC MIRAGE: sand ===== */
+.anim-sand {
+  position: absolute; inset: 0;
+  background: var(--amber-2);
+  opacity: .15;
+  animation: sand-swirl .7s ease forwards;
+}
+.anim-sand::before,
+.anim-sand::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 80px; height: 80px;
+  border: 4px solid var(--amber-2);
+  transform: translate(-50%, -50%);
+  animation: sand-ring .7s ease forwards;
+}
+.anim-sand::after { animation-delay: .15s; border-color: var(--amber); }
+@keyframes sand-swirl {
+  0%   { opacity: 0; transform: rotate(0); }
+  50%  { opacity: .3; }
+  100% { opacity: 0; transform: rotate(180deg); }
+}
+@keyframes sand-ring {
+  0%   { width: 80px; height: 80px; opacity: 1; }
+  100% { width: 300px; height: 300px; opacity: 0; }
+}

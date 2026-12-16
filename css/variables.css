@@ -1,0 +1,60 @@
+:root {
+  /* Тёмная зелёно-лесная база */
+  --bg: #0a1410;
+  --bg-2: #0f1c15;
+  --bg-3: #14261c;
+  --bg-4: #1a3428;
+  --border: #1f3a2c;
+  --border-hi: #2d5240;
+
+  /* Светлый зелёно-кремовый текст */
+  --cream: #e8f0e8;
+  --cream-dim: #a4b8a8;
+  --cream-dim-2: #728a78;
+  --cream-dim-3: #485e4e;
+
+  /* ЗЕЛЁНЫЙ — цены, рейтинг, активные состояния */
+  --amber: #22c55e;
+  --amber-2: #4ade80;
+  --amber-dark: #166534;
+
+  /* КРАСНЫЙ — CTA, скидки, опасные действия */
+  --orange: #dc2626;
+  --orange-2: #ef4444;
+  --red: #dc2626;
+  --red-2: #ef4444;
+  --red-dark: #991b1b;
+  --rust: #991b1b;
+  --brick: #b91c1c;
+
+  /* Доп. зелёные */
+  --green: #22c55e;
+  --green-2: #4ade80;
+  --green-dark: #166534;
+  --ice: #86efac;
+  --sage: #84a98c;
+  --sky: #4ade80;
+  --purple: #22c55e;
+  --purple-2: #4ade80;
+
+  /* Углы — всё квадратное */
+  --radius: 0;
+  --radius-sm: 0;
+  --radius-lg: 0;
+  --border-w: 1.5px;
+  --transition: .15s ease;
+
+  /* Размеры угловых срезов */
+  --cut-xs: 4px;
+  --cut-sm: 6px;
+  --cut-md: 10px;
+  --cut: 12px;
+  --cut-lg: 16px;
+
+  /* ТЕНИ — ЖЁСТКИЕ (без blur). Никаких софт-глоу */
+  --shadow-sm: 2px 2px 0 rgba(0, 20, 10, .55);
+  --shadow-md: 4px 4px 0 rgba(0, 20, 10, .65);
+  --shadow-lg: 6px 6px 0 rgba(0, 20, 10, .75);
+  --shadow-amber: 3px 3px 0 var(--amber-dark);
+  --shadow-red: 3px 3px 0 var(--red-dark);
+}

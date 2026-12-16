@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALOG — игры для настоящих геймеров</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Bebas+Neue&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/detail.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<div class="top-banner">
+  <span>🎄 зимняя распродажа · скидки до 90% · до 31 декабря 🎁</span>
+</div>
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="#/" class="logo" aria-label="ALOG — на главную">
+      <span class="logo__mark">❄</span>
+      <div class="logo__wrap">
+        <span class="logo__text">ALOG</span>
+        <span class="logo__tag">игры для настоящих геймеров</span>
+      </div>
+    </a>
+
+    <form class="search" role="search" onsubmit="return false;">
+      <input type="search" class="search__input" id="searchInput"
+             placeholder="поиск игр..." aria-label="Поиск игр">
+      <button type="submit" class="search__btn" aria-label="Найти">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+    </form>
+
+    <div class="header__actions">
+      <div id="guestActions" class="header__guest">
+        <button class="btn btn--ghost" data-action="open-login">войти</button>
+        <button class="btn btn--primary" data-action="open-register">регистрация</button>
+      </div>
+
+      <button class="header__profile hidden" id="profileBtn" data-action="open-profile">
+        <span class="header__avatar" id="headerAvatar"></span>
+        <span class="header__username" id="headerUsername">Гость</span>
+      </button>
+
+      <button class="btn btn--cart" data-action="open-cart" aria-label="Корзина">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="container nav__inner">
+    <a href="#/" class="nav__link nav__link--active" data-filter="all">главная</a>
+    <a href="#/" class="nav__link" data-filter="new">новинки</a>
+    <a href="#/" class="nav__link" data-filter="sale">скидки</a>
+    <a href="#/" class="nav__link" data-filter="kids">детские <span class="nav__age">0+</span></a>
+    <a href="#/" class="nav__link" data-filter="teen">подростковые <span class="nav__age">12+</span></a>
+    <a href="#/" class="nav__link" data-filter="mature">взрослые <span class="nav__age">16+</span></a>
+    <a href="#/" class="nav__link nav__link--adult" data-filter="adult">🔞 строго <span class="nav__age">18+</span></a>
+  </div>
+</nav>
+
+<main id="mainPage">
+
+  <section class="hero" id="heroSection" data-category="all">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <span class="hero__badge" data-hand id="heroBadge">❄ зимняя распродажа · осталось 12 дней</span>
+      <h1 class="hero__title" id="heroTitle">
+        скидки до <span class="hero__num">90%</span><br>
+        на игры, ради которых<br>
+        <span class="hero__hl">не жалко ночей</span>
+      </h1>
+      <p class="hero__text" id="heroText">
+        подборка из 10 000+ игр. ключи приходят на почту за минуту.
+        никакого мусора и накрученных отзывов.
+      </p>
+        <div class="hero__actions">
+            <button class="btn btn--primary btn--lg" data-action="scroll-catalog">в каталог →</button>
+            <button class="btn btn--outline btn--lg" data-filter="sale">только скидки</button>
+        </div>
+            <div class="hero__stats">
+                <div class="stat"><strong>10K+</strong><span>игр в каталоге</span></div>
+                <div class="stat"><strong>500K</strong><span>геймеров с нами</span></div>
+                <div class="stat"><strong>4.8★</strong><span>средний рейтинг</span></div>
+            </div>
+        </div>
+
+            <div class="hero__visual" aria-hidden="true" id="heroVisual">
+            <div class="hero__card hero__card--1" id="heroCard1">🎮</div>
+            <div class="hero__card hero__card--2" id="heroCard2">❄</div>
+            <div class="hero__card hero__card--3" id="heroCard3">🎁</div>
+            <div class="hero__scribble" id="heroScribble">горячие<br>скидки</div>
+      <!-- рукописная стрелка -->
+                <svg class="hero__arrow" viewBox="0 0 60 80" width="60" height="80" fill="none">
+                    <path d="M8 12 C 20 30, 35 35, 42 48 S 45 68, 38 72" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M30 68 L 38 72 L 42 62" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title" id="catalogTitle">каталог <span>игр</span></h2>
+        <div class="catalog__toolbar">
+          <select class="select" id="sortSelect" aria-label="Сортировка">
+            <option value="popular">сначала популярные</option>
+            <option value="price-asc">сначала дешевле</option>
+            <option value="price-desc">сначала дороже</option>
+            <option value="rating">по рейтингу</option>
+            <option value="new">сначала новинки</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="games" id="gamesGrid" aria-live="polite"></div>
+
+      <div class="empty hidden" id="emptyState">
+        <span class="empty__icon">❄</span>
+        <p class="empty__text">ничего не нашли. попробуйте изменить фильтры</p>
+        <button class="btn btn--outline" data-action="reset-filters">сбросить</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section features">
+    <div class="container">
+      <div class="features__grid">
+        <div class="feature"><div class="feature__icon">⚡</div><h3 class="feature__title">ключ за минуту</h3><p class="feature__text">после оплаты — сразу на email</p></div>
+        <div class="feature"><div class="feature__icon">🔒</div><h3 class="feature__title">безопасная оплата</h3><p class="feature__text">PCI DSS, данные карты не храним</p></div>
+        <div class="feature"><div class="feature__icon">💸</div><h3 class="feature__title">честные цены</h3><p class="feature__text">никаких скрытых комиссий</p></div>
+        <div class="feature"><div class="feature__icon">🎁</div><h3 class="feature__title">кэшбэк 5%</h3><p class="feature__text">бонусами на все покупки</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<section id="detailPage" hidden></section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <a href="#/" class="logo logo--footer">
+          <span class="logo__mark">❄</span>
+          <div class="logo__wrap">
+            <span class="logo__text">ALOG</span>
+            <span class="logo__tag">игры для настоящих геймеров</span>
+          </div>
+        </a>
+        <p class="footer__desc">цифровые игры для pc и консолей. официальные ключи.</p>
+        <p class="footer__joke" data-hand>сделано человеком. правда ✌</p>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__title">магазин</h4>
+        <a href="#/" data-filter="new">новинки</a>
+        <a href="#/" data-filter="sale">скидки</a>
+        <a href="#" data-info="free">бесплатные</a>
+        <a href="#" data-info="preorder">предзаказы</a>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__title">помощь</h4>
+        <a href="#" data-info="how">как купить</a>
+        <a href="#" data-info="payment">оплата</a>
+        <a href="#" data-info="refund">возврат</a>
+        <a href="#" data-info="faq">faq</a>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__title">мы</h4>
+        <a href="#" data-info="about">о нас</a>
+        <a href="#" data-info="contacts">контакты</a>
+        <a href="#" data-info="jobs">вакансии</a>
+        <a href="#" data-info="partners">партнёрам</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 ALOG · работаем с 2019</span>
+      <span><a href="#" data-info="privacy">политика</a> · <a href="#" data-info="terms">условия</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- LOGIN -->
+<div class="modal" id="loginModal" aria-hidden="true" role="dialog">
+  <div class="modal__overlay" data-close="login"></div>
+  <div class="modal__content">
+    <button class="modal__close" data-close="login" aria-label="Закрыть">×</button>
+    <h2 class="modal__title">с возвращением</h2>
+    <p class="modal__subtitle">введи данные — покажем твои сохранённые игры</p>
+    <form class="form" id="loginForm" novalidate>
+      <div class="form__group"><label for="loginEmail">email</label><input type="email" id="loginEmail" name="email" placeholder="you@example.com" required><span class="form__error" data-error="email"></span></div>
+      <div class="form__group"><label for="loginPassword">пароль</label><input type="password" id="loginPassword" name="password" placeholder="••••••••" required minlength="6"><span class="form__error" data-error="password"></span></div>
+      <label class="checkbox"><input type="checkbox" name="remember"><span>запомнить меня</span></label>
+      <button type="submit" class="btn btn--primary btn--full">войти</button>
+    </form>
+    <div class="modal__divider">или</div>
+    <div class="socials">
+      <button class="socials__btn" type="button">🔵</button>
+      <button class="socials__btn" type="button">🎮</button>
+      <button class="socials__btn" type="button">💬</button>
+    </div>
+    <p class="modal__footer">нет аккаунта? <button type="button" class="link-btn" data-switch="register">зарегистрироваться</button></p>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="modal" id="registerModal" aria-hidden="true" role="dialog">
+  <div class="modal__overlay" data-close="register"></div>
+  <div class="modal__content">
+    <button class="modal__close" data-close="register" aria-label="Закрыть">×</button>
+    <h2 class="modal__title">создать аккаунт</h2>
+    <p class="modal__subtitle">займёт 30 секунд. скидки и бонусы — сразу</p>
+    <form class="form" id="registerForm" novalidate>
+      <div class="form__group"><label for="regName">ник</label><input type="text" id="regName" name="name" placeholder="как тебя звать?" required minlength="3"><span class="form__error" data-error="name"></span></div>
+      <div class="form__group"><label for="regEmail">email</label><input type="email" id="regEmail" name="email" placeholder="you@example.com" required><span class="form__error" data-error="email"></span></div>
+      <div class="form__group"><label for="regPassword">пароль</label><input type="password" id="regPassword" name="password" placeholder="минимум 6 символов" required minlength="6"><span class="form__error" data-error="password"></span></div>
+      <div class="form__group"><label for="regPassword2">ещё раз</label><input type="password" id="regPassword2" name="password2" placeholder="повтори пароль" required><span class="form__error" data-error="password2"></span></div>
+      <label class="checkbox"><input type="checkbox" name="agree" required><span>согласен с <a href="#" class="link">условиями</a> и <a href="#" class="link">политикой</a></span></label>
+      <span class="form__error" data-error="agree"></span>
+      <button type="submit" class="btn btn--primary btn--full">поехали 🚀</button>
+    </form>
+    <p class="modal__footer">уже с нами? <button type="button" class="link-btn" data-switch="login">войти</button></p>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="modal" id="profileModal" aria-hidden="true" role="dialog">
+  <div class="modal__overlay" data-close="profile"></div>
+  <div class="modal__content modal__content--wide">
+    <button class="modal__close" data-close="profile" aria-label="Закрыть">×</button>
+    <div class="profile">
+      <div class="profile__head">
+        <div class="profile__current">
+          <span class="profile__avatar" id="profileAvatar"></span>
+          <div class="profile__info">
+            <h2 class="profile__name" id="profileName">Гость</h2>
+            <p class="profile__email" id="profileEmail">guest@alog.com</p>
+          </div>
+        </div>
+        <button class="btn btn--ghost btn--sm" data-action="logout">выйти</button>
+      </div>
+
+      <div class="profile__section">
+        <div class="profile__section-head">
+          <h3 class="profile__section-title">выбери аватарку</h3>
+          <span class="profile__section-note" data-hand>можешь менять когда угодно</span>
+        </div>
+        <div class="avatars" id="avatarsGrid"></div>
+      </div>
+
+      <div class="profile__footer">
+        <button class="btn btn--outline" data-close="profile">отмена</button>
+        <button class="btn btn--primary" id="saveAvatarBtn">сохранить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AGE GATE -->
+<div class="modal" id="ageGateModal" aria-hidden="true" role="dialog">
+  <div class="modal__overlay" data-close="ageGate"></div>
+  <div class="modal__content modal__content--age">
+    <button class="modal__close" data-close="ageGate" aria-label="Закрыть">×</button>
+    <div class="age-gate">
+      <div class="age-gate__icon">🔞</div>
+      <h2 class="age-gate__title">только для взрослых</h2>
+      <p class="age-gate__text">этот раздел содержит игры с рейтингом <strong>18+</strong>. подтведи свой возраст, чтобы продолжить.</p>
+      <form class="form" id="ageGateForm" novalidate>
+        <div class="form__group">
+          <label for="ageBirthdate">дата рождения</label>
+          <input type="date" id="ageBirthdate" name="birthdate" required max="">
+          <span class="form__error" data-error="birthdate"></span>
+        </div>
+        <div class="age-gate__error hidden" id="ageError">
+          <span class="age-gate__error-icon">⛔</span>
+          <span>к сожалению, тебе ещё нет 18 лет. этот раздел недоступен.</span>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">подтвердить возраст</button>
+      </form>
+      <p class="age-gate__note">мы не сохраняем твои данные — только отметку о проверке</p>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW -->
+<div class="modal" id="reviewModal" aria-hidden="true" role="dialog">
+  <div class="modal__overlay" data-close="review"></div>
+  <div class="modal__content">
+    <button class="modal__close" data-close="review" aria-label="Закрыть">×</button>
+    <h2 class="modal__title">оставить отзыв</h2>
+    <p class="modal__subtitle" id="reviewGameTitle"></p>
+    <form class="form" id="reviewForm" novalidate>
+      <div class="form__group">
+        <label>оценка</label>
+        <div class="rating-input" id="ratingInput">
+          <button type="button" class="rating-input__star" data-rating="1">★</button>
+          <button type="button" class="rating-input__star" data-rating="2">★</button>
+          <button type="button" class="rating-input__star" data-rating="3">★</button>
+          <button type="button" class="rating-input__star" data-rating="4">★</button>
+          <button type="button" class="rating-input__star" data-rating="5">★</button>
+        </div>
+        <span class="form__error" data-error="rating"></span>
+      </div>
+      <div class="form__group">
+        <label for="reviewText">что думаешь об игре?</label>
+        <textarea id="reviewText" name="text" rows="5" placeholder="поделись впечатлениями..." required minlength="10"></textarea>
+        <span class="form__error" data-error="text"></span>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">опубликовать</button>
+    </form>
+  </div>
+</div>
+
+<!-- INFO -->
+<div class="modal" id="infoModal" aria-hidden="true" role="dialog">
+  <div class="modal__overlay" data-close="info"></div>
+  <div class="modal__content">
+    <button class="modal__close" data-close="info" aria-label="Закрыть">×</button>
+    <h2 class="modal__title" id="infoTitle">информация</h2>
+    <p class="modal__subtitle" id="infoSubtitle"></p>
+    <div class="info-body" id="infoBody"></div>
+    <div class="profile__footer" style="margin-top:18px">
+      <button class="btn btn--primary" data-close="info">понятно</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<aside class="cart" id="cartDrawer" aria-hidden="true">
+  <div class="cart__overlay" data-close="cart"></div>
+  <div class="cart__panel">
+    <div class="cart__head">
+      <h3 class="cart__title">🛒 корзина</h3>
+      <button class="modal__close" data-close="cart" aria-label="Закрыть">×</button>
+    </div>
+    <div class="cart__body" id="cartBody"></div>
+    <div class="cart__foot">
+      <div class="cart__total"><span>итого:</span><strong id="cartTotal">0 ₽</strong></div>
+      <button class="btn btn--primary btn--full" id="checkoutBtn">оформить заказ</button>
+    </div>
+  </div>
+</aside>
+
+<div id="animOverlay" class="anim-overlay" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- DATA -->
+<script src="js/data/games.js"></script>
+<script src="js/data/reviews.js"></script>
+<!-- ART -->
+<script src="js/art/art-action.js"></script>
+<script src="js/art/art-rpg.js"></script>
+<script src="js/art/art-sport.js"></script>
+<script src="js/art/art-other.js"></script>
+<script src="js/art/avatars.js"></script>
+<!-- CORE -->
+<script src="js/utils.js"></script>
+<script src="js/state.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/age-gate.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/review-system.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/router.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
